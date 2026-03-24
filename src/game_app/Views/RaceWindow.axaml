@@ -1,0 +1,152 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CSpeedRush.Views.RaceWindow"
+        Title="C# Speed Rush"
+        Width="900"
+        Height="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#20232A">
+    <Grid RowDefinitions="Auto,*" Margin="16">
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="#282C34"
+                CornerRadius="8"
+                Padding="16"
+                Margin="0,0,0,12">
+            <TextBlock Text="C# Speed Rush"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main content -->
+        <Grid Grid.Row="1" ColumnDefinitions="2.2*,2.8*">
+            <!-- Left side: car + status + actions -->
+            <StackPanel Spacing="12">
+                <!-- Car selection card -->
+                <Border Background="#1E2228" CornerRadius="8" Padding="12" BorderBrush="#3A3F4B" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Select Your Car"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   FontSize="14"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ListBox x:Name="CarListBox"
+                                     Width="220"
+                                     Background="#2C313C"
+                                     Foreground="White"
+                                     SelectedIndex="0">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Button Content="Start Race"
+                                    x:Name="StartRaceButton"
+                                    Click="OnStartRaceClick"/>
+                        </StackPanel>
+                        <TextBlock x:Name="CarDescriptionTextBlock"
+                                   Text=""
+                                   TextWrapping="Wrap"
+                                   FontSize="11"
+                                   Foreground="#B0B3BA"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Status card -->
+                <Border Background="#1E2228" CornerRadius="8" Padding="12" BorderBrush="#3A3F4B" BorderThickness="1">
+                    <StackPanel Spacing="10">
+                        <!-- Lap -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Lap Progress"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock x:Name="LapCounterTextBlock"
+                                           Text="Lap: --/5"
+                                           MinWidth="80"
+                                           Foreground="#D0D3DA"/>
+                                <ProgressBar x:Name="LapProgressBar" Width="220" Height="18"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Fuel -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Fuel"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock x:Name="FuelTextBlock"
+                                           Text="-- / --"
+                                           MinWidth="80"
+                                           Foreground="#D0D3DA"/>
+                                <ProgressBar x:Name="FuelProgressBar" Width="220" Height="18"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Time -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Time Remaining"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock x:Name="TimeTextBlock"
+                                           Text="-- seconds"
+                                           MinWidth="80"
+                                           Foreground="#D0D3DA"/>
+                                <ProgressBar x:Name="TimeProgressBar" Width="220" Height="18"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Speed -->
+                        <TextBlock Foreground="#D0D3DA">
+                            <Run Text="Current Speed: " FontWeight="Bold"/>
+                            <Run x:Name="SpeedTextBlockRun" Text="0"/>
+                            <Run Text=" km/h"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Action buttons card -->
+                <Border Background="#1E2228" CornerRadius="8" Padding="12" BorderBrush="#3A3F4B" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <Button Content="Speed Up" x:Name="SpeedUpButton" Click="OnSpeedUpClick" Width="100"/>
+                        <Button Content="Maintain" x:Name="MaintainSpeedButton" Click="OnMaintainSpeedClick" Width="100"/>
+                        <Button Content="Pit Stop" x:Name="PitStopButton" Click="OnPitStopClick" Width="100"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Result message -->
+                <TextBlock x:Name="ResultMessageTextBlock"
+                           Text=""
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Foreground="#7CFC00"/>
+            </StackPanel>
+
+            <!-- Right side: race log -->
+            <Border Grid.Column="1" Background="#1E2228" CornerRadius="8" Padding="12" BorderBrush="#3A3F4B" BorderThickness="1">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Text="Race Log"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Margin="0,0,0,6"/>
+                    <TextBox Grid.Row="1"
+                             x:Name="RaceLogTextBox"
+                             Margin="0"
+                             Background="#11151B"
+                             Foreground="#E5E5E5"
+                             BorderThickness="1"
+                             BorderBrush="#3A3F4B"
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Stretch"
+                             TextWrapping="Wrap"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

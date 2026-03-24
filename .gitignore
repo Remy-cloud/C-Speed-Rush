@@ -1,0 +1,34 @@
+## Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+## C# / .NET
+bin/
+obj/
+.vs/
+.vscode/
+*.sln.iml
+*.user
+*.suo
+*.csproj.user
+packages/
+.nuget/
+
+## Rider
+.idea/
+*.sln.iml
+
+## Local
+.DS_Store
+.env
+logs/
+temp/
+
+## Test Results
+TestResults/
+*.trx
+
+## Avalonia
+.paket/paket.exe
+
